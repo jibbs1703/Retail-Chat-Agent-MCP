@@ -1,0 +1,17 @@
+name: Retail Chat Agent MCP CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - "main"
+      - "feature/**"
+  
+  workflow_dispatch:
+  
+  workflow_call:
+
+jobs:
+  tests:
+    name: Run Tests and Linting
+    uses: ./.github/workflows/test-and-lint.yaml
+    secrets: inherit
