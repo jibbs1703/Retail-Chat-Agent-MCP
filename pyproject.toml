@@ -1,5 +1,5 @@
 [project]
-name = "retail-chat-agent-mcp"
+name = "retail_chat_agent_mcp"
 version = "1.0.0"
 description = "FastMCP server with tools for the retail chat agent backend."
 license = "MIT"

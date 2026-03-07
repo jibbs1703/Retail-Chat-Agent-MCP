@@ -1,0 +1,32 @@
+# Git and IDE
+.git
+.gitignore
+.cursorignore
+.cursorindexingignore
+.venv
+venv
+env
+.pdm-python
+.pixi
+
+# Build and cache
+__pycache__
+*.py[cod]
+*.egg-info
+.eggs
+dist
+build
+.ruff_cache
+.pytest_cache
+.mypy_cache
+
+# Tests and tooling (not needed in runtime image)
+tests
+ruff.toml
+.github
+
+# Docs and misc
+README.md
+LICENSE
+Makefile
+*.md

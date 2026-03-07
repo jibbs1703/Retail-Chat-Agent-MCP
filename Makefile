@@ -1,4 +1,12 @@
-.PHONY: add commit push lint clear-pycache clear-ruff clear-pytest clear
+.PHONY: add commit push lint clear-pycache clear-ruff clear-pytest clear docker-build docker-run
+
+IMAGE = retail_chat_agent_mcp:latest
+
+docker-build:
+	docker build -t $(IMAGE) .
+
+docker-run: docker-build
+	docker run --rm -p $${PORT:-8010}:8010 $(IMAGE)
 
 add:
 	git add .

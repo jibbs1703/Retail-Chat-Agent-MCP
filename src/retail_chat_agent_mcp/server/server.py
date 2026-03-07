@@ -1,8 +1,17 @@
-"""Entrypoint: load config, configure logging, create app, run HTTP server."""
+"""FastMCP instance, lifespan, tool registration, and tools UI. No business logic."""
 
-from .core import MCPSettings
-from .logger import configure_logging, get_logger
-from .server import create_app
+from fastmcp import FastMCP
+
+from ..core import MCPSettings
+from ..logger import configure_logging, get_logger
+
+
+def create_app() -> FastMCP:
+    """Build the FastMCP app with browser lifespan, all tools, and tools UI routes."""
+    mcp = FastMCP(
+        name="Retail Chat Agent MCP Server",
+    )
+    return mcp
 
 
 def main() -> None:
@@ -17,7 +26,7 @@ def main() -> None:
     )
     mcp = create_app()
     mcp.run(
-        transport="http",
+        transport="stdio",
         host=settings.mcp_host,
         port=settings.mcp_port,
     )

@@ -9,8 +9,10 @@ class MCPSettings(BaseSettings):
     """Settings for the retail chat agent MCP server."""
 
     server_name: str = "Retail Chat Agent MCP Server"
-    mcp_host: str = "127.0.0.1"
-    mcp_port: int = 8080
+    mcp_host: str = "localhost"
+    mcp_port: int = 8010
+    log_level: str = "INFO"
+    log_json: bool = False
 
 
 @lru_cache
